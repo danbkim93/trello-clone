@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Trello Clone" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-100 min-h-screen" data-controller="modal" data-action="keydown.escape@document->modal#close">
+    <%= render "shared/navbar" if user_signed_in? %>
+    <%= render "shared/flash" %>
+    <main>
+      <%= yield %>
+    </main>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="hidden fixed inset-0 z-50">
+      <div class="absolute inset-0 bg-black bg-opacity-60" data-action="click->modal#close"></div>
+      <div class="relative z-10 max-w-2xl mx-auto mt-16 px-4 max-h-screen overflow-y-auto">
+        <turbo-frame id="modal-content" class="block bg-white rounded-xl shadow-2xl">
+        </turbo-frame>
+      </div>
+    </div>
+  </body>
+</html>

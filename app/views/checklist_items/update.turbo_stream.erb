@@ -1,0 +1,6 @@
+<%= turbo_stream.replace "checklist_item_#{@item.id}" do %>
+  <%= render "checklist_items/checklist_item", item: @item, checklist: @checklist %>
+<% end %>
+<%= turbo_stream.replace "checklist_#{@checklist.id}" do %>
+  <%= render "checklists/checklist", checklist: @checklist %>
+<% end %>

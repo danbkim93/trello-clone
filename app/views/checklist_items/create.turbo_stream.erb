@@ -1,0 +1,3 @@
+<%= turbo_stream.append "checklist_items_#{@checklist.id}" do %>
+  <%= render "checklist_items/checklist_item", item: @item, checklist: @checklist %>
+<% end %>

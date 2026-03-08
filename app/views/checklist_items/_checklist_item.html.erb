@@ -1,0 +1,16 @@
+<div class="flex items-center gap-2" id="checklist_item_<%= item.id %>">
+  <%= form_with url: card_checklist_checklist_item_path(checklist.card, checklist, item), method: :patch, local: false do |f| %>
+    <%= f.check_box :completed, checked: item.completed?,
+        class: "rounded text-blue-600",
+        data: { action: "change->checklist#toggle" },
+        id: "item_#{item.id}" %>
+  <% end %>
+  <label for="item_<%= item.id %>"
+    class="text-sm text-gray-700 flex-1 cursor-pointer <%= item.completed? ? 'line-through text-gray-400' : '' %>">
+    <%= item.title %>
+  </label>
+  <%= button_to card_checklist_checklist_item_path(checklist.card, checklist, item), method: :delete,
+      class: "text-gray-300 hover:text-red-500 text-xs" do %>
+    ×
+  <% end %>
+</div>

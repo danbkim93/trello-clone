@@ -1,0 +1,43 @@
+<div id="checklist_<%= checklist.id %>" class="space-y-2">
+  <div class="flex items-center justify-between">
+    <h4 class="font-semibold text-sm text-gray-800">☑ <%= checklist.title %></h4>
+    <div class="flex items-center gap-2">
+      <span class="text-xs text-gray-500"><%= checklist.progress_percent %>%</span>
+      <%= button_to card_checklist_path(checklist.card, checklist), method: :delete,
+          class: "text-xs text-gray-400 hover:text-red-500" do %>
+        Delete
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="w-full bg-gray-200 rounded-full h-1.5">
+    <div class="bg-blue-600 h-1.5 rounded-full transition-all duration-300"
+      style="width: <%= checklist.progress_percent %>%"></div>
+  </div>
+
+  <!-- Items -->
+  <div id="checklist_items_<%= checklist.id %>" class="space-y-1 pl-2">
+    <% checklist.checklist_items.each do |item| %>
+      <%= render "checklist_items/checklist_item", item: item, checklist: checklist %>
+    <% end %>
+  </div>
+
+  <!-- Add Item -->
+  <div data-controller="inlineform" class="pl-2">
+    <button data-action="click->inlineform#show" data-inlineform-target="trigger"
+      class="text-xs text-gray-500 hover:text-gray-800">
+      + Add an item
+    </button>
+    <div class="hidden mt-1" data-inlineform-target="form">
+      <%= form_with url: card_checklist_checklist_items_path(checklist.card, checklist), class: "space-y-1" do |f| %>
+        <input type="text" name="checklist_item[title]" placeholder="Add an item"
+          class="w-full border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
+        <div class="flex gap-2">
+          <button type="submit" class="bg-blue-600 text-white px-3 py-0.5 rounded text-xs hover:bg-blue-700">Add</button>
+          <button type="button" data-action="click->inlineform#hide" class="text-xs text-gray-600">Cancel</button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer group"
+  id="card_<%= card.id %>"
+  data-card-id="<%= card.id %>">
+
+  <!-- Label dots -->
+  <% if card.labels.any? %>
+    <div class="flex gap-1 px-3 pt-2 flex-wrap">
+      <% card.labels.each do |label| %>
+        <span class="h-2 w-10 rounded-full inline-block" style="background-color: <%= label.color %>" title="<%= label.name %>"></span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <!-- Card Title -->
+  <%= link_to card_path(card),
+      data: { turbo_frame: "modal-content", action: "click->modal#openFrame" },
+      class: "block px-3 py-2 text-sm text-gray-800 font-medium hover:text-blue-600" do %>
+    <%= card.title %>
+  <% end %>
+
+  <!-- Card Footer -->
+  <div class="flex items-center justify-between px-3 pb-2 gap-2 flex-wrap">
+    <div class="flex items-center gap-2">
+      <% if card.due_date.present? %>
+        <span class="text-xs px-2 py-0.5 rounded flex items-center gap-1
+          <%= card.completed? ? 'bg-green-100 text-green-700' : card.overdue? ? 'bg-red-100 text-red-700' : card.due_soon? ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600' %>">
+          📅 <%= card.due_date.strftime("%b %-d") %>
+        </span>
+      <% end %>
+
+      <% progress = card.checklist_progress %>
+      <% if progress %>
+        <span class="text-xs text-gray-500 flex items-center gap-1">
+          ☑ <%= progress[0] %>/<%= progress[1] %>
+        </span>
+      <% end %>
+    </div>
+
+    <% if card.assignee %>
+      <div class="w-6 h-6 rounded-full bg-purple-400 flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+        title="<%= card.assignee.name %>">
+        <%= card.assignee.initials %>
+      </div>
+    <% end %>
+  </div>
+</div>

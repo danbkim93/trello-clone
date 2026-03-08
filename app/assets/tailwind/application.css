@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Custom scrollbar for kanban board */
+.overflow-x-auto::-webkit-scrollbar {
+  height: 8px;
+}
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.1);
+}
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.3);
+  border-radius: 4px;
+}
+
+/* Sortable drag styles */
+.sortable-ghost {
+  opacity: 0.4;
+}
+.sortable-drag {
+  opacity: 1;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+}
+
+/* Smooth modal transitions */
+#modal-overlay {
+  transition: opacity 0.15s ease;
+}

@@ -1,0 +1,26 @@
+<div class="max-w-6xl mx-auto pt-16 px-4">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">My Boards</h1>
+    <button data-action="click->modal#open" data-url="<%= new_board_path %>"
+      class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm font-medium">
+      + Create Board
+    </button>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+    <% @boards.each do |board| %>
+      <%= link_to board_path(board), class: "block rounded-lg p-4 h-28 relative hover:opacity-90 transition-opacity shadow-sm",
+          style: "background-color: #{board.background_color || '#0052cc'}" do %>
+        <span class="text-white font-semibold text-sm leading-tight"><%= board.title %></span>
+        <% if board.owner == current_user %>
+          <span class="absolute bottom-2 right-2 text-white opacity-60 text-xs">Owner</span>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <button data-action="click->modal#open" data-url="<%= new_board_path %>"
+      class="rounded-lg h-28 bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-gray-500 text-sm font-medium transition-colors">
+      + Create new board
+    </button>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="flex-shrink-0 w-72 bg-gray-100 rounded-xl flex flex-col max-h-[calc(100vh-8rem)]"
+  id="list_<%= list.id %>"
+  data-list-id="<%= list.id %>">
+
+  <!-- List Header -->
+  <div class="flex items-center justify-between px-3 pt-3 pb-2 relative" data-controller="listmenu">
+    <h3 class="font-semibold text-gray-800 text-sm flex-1 cursor-pointer"
+      data-controller="inlineedit"
+      data-action="click->inlineedit#startEdit">
+      <span data-inlineedit-target="display"><%= list.title %></span>
+      <form data-inlineedit-target="form" class="hidden"
+        action="<%= board_list_path(board, list) %>" method="post">
+        <input type="hidden" name="_method" value="patch">
+        <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+        <input type="text" name="list[title]" value="<%= list.title %>"
+          class="w-full border border-blue-500 rounded px-2 py-0.5 text-sm focus:outline-none"
+          data-inlineedit-target="input"
+          data-action="blur->inlineedit#cancelEdit keydown.enter->inlineedit#submit keydown.escape->inlineedit#cancelEdit">
+      </form>
+    </h3>
+    <button class="text-gray-500 hover:text-gray-700 p-1 rounded hover:bg-gray-200 ml-1 text-lg leading-none"
+      data-action="click->listmenu#toggle"
+      data-listmenu-list-id="<%= list.id %>">
+      ···
+    </button>
+    <div class="hidden absolute right-3 top-8 bg-white shadow-lg rounded-lg py-1 z-20 min-w-36" id="list_menu_<%= list.id %>">
+      <%= button_to "Delete List", board_list_path(board, list), method: :delete,
+          data: { turbo_confirm: "Delete this list and all its cards?" },
+          class: "w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50" %>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="flex-1 overflow-y-auto px-2 pb-1 space-y-2"
+    id="cards_<%= list.id %>"
+    data-controller="sortable"
+    data-sortable-list-id-value="<%= list.id %>"
+    data-sortable-url-value="<%= reorder_list_cards_path(list) %>"
+    data-sortable-move-url-value="<%= move_card_path(':id') %>"
+    data-sortable-group-value="cards">
+
+    <% list.cards.each do |card| %>
+      <%= render "cards/card", card: card %>
+    <% end %>
+  </div>
+
+  <!-- Add Card -->
+  <div class="p-2" data-controller="inlineform">
+    <div data-action="click->inlineform#show" data-inlineform-target="trigger"
+      class="text-gray-600 text-sm px-2 py-1 rounded hover:bg-gray-200 cursor-pointer">
+      + Add a card
+    </div>
+    <div class="hidden space-y-2" id="new_card_form_<%= list.id %>" data-inlineform-target="form">
+      <%= form_with url: list_cards_path(list), class: "space-y-2" do |f| %>
+        <%= f.text_area :title, placeholder: "Enter a title for this card...",
+            name: "card[title]",
+            rows: 2,
+            class: "w-full border border-blue-500 rounded px-2 py-1 text-sm focus:outline-none resize-none" %>
+        <div class="flex gap-2">
+          <%= f.submit "Add Card", class: "bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 cursor-pointer" %>
+          <button type="button" data-action="click->inlineform#hide"
+            class="text-gray-600 px-2 py-1 rounded text-sm hover:bg-gray-200">×</button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

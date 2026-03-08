@@ -1,0 +1,20 @@
+<div class="flex gap-3 mb-4" id="comment_<%= comment.id %>">
+  <div class="w-8 h-8 rounded-full bg-purple-400 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+    <%= comment.user.initials %>
+  </div>
+  <div class="flex-1">
+    <div class="flex items-baseline gap-2">
+      <span class="font-medium text-sm text-gray-800"><%= comment.user.name %></span>
+      <span class="text-xs text-gray-400"><%= time_ago_in_words(comment.created_at) %> ago</span>
+    </div>
+    <div class="bg-gray-50 rounded-lg px-3 py-2 mt-1 text-sm text-gray-700">
+      <%= comment.body %>
+    </div>
+    <% if comment.user == current_user %>
+      <%= button_to card_comment_path(comment.card, comment), method: :delete,
+          class: "text-xs text-gray-400 hover:text-red-500 mt-1" do %>
+        Delete
+      <% end %>
+    <% end %>
+  </div>
+</div>

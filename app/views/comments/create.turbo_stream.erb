@@ -1,0 +1,3 @@
+<%= turbo_stream.prepend "comments_#{@card.id}" do %>
+  <%= render "comments/comment", comment: @comment %>
+<% end %>

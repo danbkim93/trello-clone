@@ -1,0 +1,3 @@
+<%= turbo_stream.before "add-list-container" do %>
+  <%= render "lists/list", list: @list, board: @board %>
+<% end %>

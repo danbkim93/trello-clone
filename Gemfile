@@ -55,4 +55,4 @@ end
 
 gem "devise", "~> 5.0"
 gem "acts_as_list", "~> 1.2"
-gem "image_processing", "~> 1.14"
+gem "image_processing", "~> 2.0"
